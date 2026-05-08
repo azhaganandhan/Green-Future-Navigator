@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Surfaces — clean white, soft sky tints */
+    --background: 0 0% 100%;
+    --foreground: 230 25% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 25% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 25% 14%;
+
+    /* Primary — Guidance Tamil Nadu indigo (#5E72EB) */
+    --primary: 230 78% 64%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 230 85% 72%;
+    --primary-deep: 232 60% 36%;
+
+    /* Secondary — magenta from the brand swirl (~#E94BB7) */
+    --secondary: 320 78% 60%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted — soft cool grey */
+    --muted: 230 30% 96%;
+    --muted-foreground: 230 12% 42%;
+
+    /* Accent — purple from the brand swirl (~#7B5CFF) */
+    --accent: 256 100% 68%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 20% 91%;
+    --input: 230 20% 91%;
+    --ring: 230 78% 64%;
+
+    --radius: 1rem;
+
+    /* ITN brand tokens */
+    --itn-indigo: 230 78% 64%;
+    --itn-indigo-deep: 232 60% 36%;
+    --itn-magenta: 320 78% 60%;
+    --itn-purple: 256 100% 68%;
+    --itn-sky: 210 100% 96%;
+    --itn-mist: 230 30% 96%;
+    --itn-line: 230 20% 91%;
+
+    /* Brand gradients (matches the magenta-purple swirl) */
+    --gradient-hero: linear-gradient(135deg, hsl(210 90% 58%) 0%, hsl(230 78% 64%) 45%, hsl(256 90% 68%) 100%);
+    --gradient-swirl: linear-gradient(90deg, hsl(320 78% 60%) 0%, hsl(290 80% 62%) 50%, hsl(256 100% 68%) 100%);
+    --gradient-soft: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(230 30% 96%) 100%);
+    --gradient-sky: linear-gradient(180deg, hsl(210 100% 97%) 0%, hsl(230 60% 94%) 100%);
+    --gradient-cta: linear-gradient(135deg, hsl(320 78% 60%) 0%, hsl(256 100% 68%) 100%);
+
+    /* Shadows — soft & elevated */
+    --shadow-soft: 0 1px 2px hsl(230 25% 14% / 0.04), 0 1px 1px hsl(230 25% 14% / 0.02);
+    --shadow-card: 0 4px 12px -4px hsl(230 40% 30% / 0.08), 0 2px 4px hsl(230 40% 30% / 0.04);
+    --shadow-lift: 0 12px 32px -8px hsl(230 78% 50% / 0.18), 0 4px 10px hsl(230 78% 50% / 0.08);
+    --shadow-pill: 0 10px 30px -8px hsl(230 78% 40% / 0.18), 0 2px 6px hsl(230 78% 40% / 0.06);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Poppins', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+  .font-display {
+    font-family: 'Sora', system-ui, sans-serif;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .text-gradient {
+    background: var(--gradient-cta);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
